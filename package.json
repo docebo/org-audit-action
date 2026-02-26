@@ -22,11 +22,11 @@
   },
   "homepage": "https://github.com/svanboxel/org-audit-action#readme",
   "dependencies": {
-    "@actions/artifact": "^2.1.1",
+    "@actions/artifact": "^6.2.0",
     "@actions/core": "^1.2.2",
-    "@actions/github": "^2.1.1",
-    "@octokit/graphql": "^4.3.1",
-    "@octokit/rest": "^17.0.0",
+    "@actions/github": "^9.0.0",
+    "@octokit/graphql": "^9.0.3",
+    "@octokit/rest": "^22.0.1",
     "csv-to-markdown-table": "1.1.0",
     "csv2md": "^1.1.0"
   },
