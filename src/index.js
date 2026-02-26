@@ -1,5 +1,5 @@
 const core = require("@actions/core");
-const artifact = require("@actions/artifact");
+const { DefaultArtifactClient } = require("@actions/artifact");
 const github = require("@actions/github");
 const { graphql } = require("@octokit/graphql");
 const csvToMarkdown = require("csv-to-markdown-table");
@@ -59,20 +59,18 @@ class CollectUserData {
       return core.debug("not running in actions, skipping artifact upload");
     }
 
-    const artifactClient = artifact.create();
+    const artifactClient = new DefaultArtifactClient();
     const artifactName = `user-report-${new Date().getTime()}`;
     const files = [
       `./data/${ARTIFACT_FILE_NAME}.json`,
       `./data/${ARTIFACT_FILE_NAME}.csv`
     ];
     const rootDirectory = "./";
-    const options = { continueOnError: true };
 
     const uploadResult = await artifactClient.uploadArtifact(
       artifactName,
       files,
-      rootDirectory,
-      options
+      rootDirectory
     );
     return uploadResult;
   }
